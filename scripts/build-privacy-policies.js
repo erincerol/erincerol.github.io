@@ -81,6 +81,18 @@ const APP_MAPPING = {
     repo: "warranty-box",
     appJsonPaths: ["ios/App/WarrantyBox/privacy.json", "android/app/src/main/assets/privacy.json"],
   },
+  "the-machine.md": {
+    slug: "the-machine",
+    app: "The Machine",
+    color: "#E9E1D2",
+    bg: "#1A1816",
+    dark: true,
+    accent: "#B8925A",
+    description: "Privacy policy for The Machine by Eri Tech Studio: what the game keeps on your device, and what ads, crash reports and usage analytics collect.",
+    pkg: "com.eritech.themachine",
+    repo: "the-machine",
+    appJsonPaths: ["godot/project/privacy/privacy.json"],
+  },
 };
 
 function parseFrontmatter(content) {
@@ -130,9 +142,12 @@ function markdownToHtml(body) {
 
 function generateHtml(app, sections, updated) {
   const isDark =
-    app.color === "#EDEDED" || app.color === "#F1F8F1" || app.color === "#333";
+    app.dark || app.color === "#EDEDED" || app.color === "#F1F8F1" || app.color === "#333";
   const bgColor = app.bg || (isDark ? "#000" : "#FFF");
   const textColor = app.color || "#333";
+  const description =
+    app.description ||
+    `Privacy policy for ${app.app} by Eri Tech Studio. Your data stays on your device and in your own backup. No account, no server of ours.`;
 
   let html = `<!DOCTYPE html>
 <html lang="en">
@@ -141,7 +156,7 @@ function generateHtml(app, sections, updated) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Privacy Policy - ${app.app}</title>
 <link rel="canonical" href="https://eritech.studio/privacy-policies/${app.slug}.html">
-<meta name="description" content="Privacy policy for ${app.app} by Eri Tech Studio. Your data stays on your device and in your own backup. No account, no server of ours.">
+<meta name="description" content="${description}">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

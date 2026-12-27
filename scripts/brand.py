@@ -59,6 +59,7 @@ PALETTES = {
     # Travel Binder: Paper/Kraft/Ink Navy/Stamp Red per ASSETS_BRIEF §2. `muted` is Faded Ink
     # darkened (#8A8273 -> #6F6857) to clear WCAG AA on Paper; app tokens are unaffected.
     "travelbinder": dict(bg="#F7F3EB", surface="#EDE3D2", text="#22314A", muted="#6F6857", accent="#C2442D", line="#D9CDB8", on="#F7F3EB"),
+    "themachine": dict(bg="#1A1816", surface="#25221F", text="#E9E1D2", muted="#B3A998", accent="#B8925A", line="#3B3631", on="#1A1816"),
 }
 
 # ---------------------------------------------------------------- store links
@@ -146,6 +147,9 @@ APPS = [
     dict(slug="warranty-box", web_accent="#2F6E9E", name="Warranty Box", full="Warranty Box — Track Expiry", palette="warranty",
          app_id="6790972644", pkg="com.eritech.warrantybox", privacy="warranty-box.html", category="UtilitiesApplication",
          tools=["uk-return-rights-checker"]),
+    dict(slug="the-machine", kind="game", web_accent="#8A5F1F", name="The Machine", full="The Machine: Factory Builder", palette="themachine",
+         app_id="6839635236", pkg="com.eritech.themachine", privacy="the-machine.html", category="GameApplication",
+         tools=[]),
 ]
 
 ACCENT_BY_APP = {a["name"]: a["web_accent"] for a in APPS}

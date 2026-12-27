@@ -6,6 +6,7 @@ searches and funnels them to the stores with tagged links) and a topic hub for
 that app's subject, linking out to the free calculators on the same theme.
 """
 import os, sys
+from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from brand import (REPO, DOMAIN, CF_SNIPPET, PALETTES, APPS, GUIDES,
                    BRAND, ORG_REF, PREMIUM_NOTE, PREMIUM_OFFER, plain_text, jsonld_script, breadcrumb,
@@ -255,6 +256,36 @@ CONTENT = {
 <p>Before a trip you are collecting &mdash; a restaurant somebody mentioned, a shop worth the detour, a museum that needs booking a month ahead. That is a wishlist, not an itinerary, and forcing it onto a calendar too early is why plans feel brittle. Keeping candidates separate until you commit them to a day matches how people actually plan. Then, on the ground, you want the opposite: one day at a time, next thing highlighted.</p>
 <h2>Your plans should outlive the app</h2>
 <p>Exports run to PDF for printing, and Markdown, JSON and CSV for anything else &mdash; so an itinerary can move into Obsidian, Notion or a spreadsheet without being retyped. Two free tools here work whether or not you use the app: a <a href="/tools/packing-list-generator/">packing list generator</a> that sizes quantities to the trip, and a <a href="/tools/japan-trip-cost-calculator/">Japan trip cost calculator</a> for budgeting.</p>"""),
+"the-machine": dict(
+    h1="The Machine: a factory-builder that brings a dead world back",
+    tab="The Machine: Factory Builder Game for iPhone & Android",
+    og_title="The Machine: bring a dead world back",
+    lede="Lay belts, build a factory and feed a great lantern until the world around it lives again.",
+    desc="Lay belts, build a factory and feed a great lantern to bring a dead world back. An offline factory-builder for iPhone, iPad and Android.",
+    note="Coming to iPhone, iPad and Android &middot; Free to play",
+    features=["Lay belts and place machines, from the first gear to robots and hearts.",
+              "Feed the Machine through eight stages. Each one brings a piece of the land back.",
+              "House and feed your people. Every machine needs a worker.",
+              "Hold the blight back with beacons, and burn it out with pyres.",
+              "Fill the shelter before the storm hits.",
+              "Finish the Machine to open Endless and Climb."],
+    hero=("lantern.jpg", "The lit lantern between a running factory and land that has come back, with two black cats beside it"),
+    shots=[("factory.jpg", "Belts carrying ore, plates and wire between smelters and assemblers on bare ground"),
+           ("blight.jpg", "Purple blight spreading over the land around the lantern"),
+           ("cats.jpg", "The lantern on green land, with Ash and Dust at its corners and belts running in")],
+    land=("land.jpg", "The living land from above, with trees and a river"),
+    world="""<h2>A world that comes back</h2>
+<p>The world is ash. One light still burns: a great lantern, half-built, kept warm by two black cats. Ash watches for trouble. Dust remembers how things were. Finish a stage and the lantern lights another pane, and you ride out over the map to watch the ash lift off the land you won. First bare ground, then grass and water, then birds.</p>
+<p>Pinch out and the whole land is there: your belts, your lantern, and the blight still to clear. The music is played on real instruments, and each building you place adds a note.</p>""",
+    body="""<h2>Hard, never stuck</h2>
+<p>Storms and blight will cost you. They won&rsquo;t end your game. The main game has no game over, only setbacks you can build your way out of, and trouble is called out before it arrives. Paying is never needed to get unstuck.</p>
+<h2>Yours to put down</h2>
+<p>Play offline. Nothing happens while the game is closed, and nothing makes you wait for a timer in real time. Your world can follow you to another device through iCloud or Play Games.</p>
+<h2>After the Machine</h2>
+<p><strong>Endless:</strong> the lantern is lit and always hungry. Keep the belts running for as long as you can.</p>
+<p><strong>Climb:</strong> one land after another, each with its own goal and each harder than the last.</p>
+<p>Both open when you finish the main game, and each has its own board.</p>""",
+    privacy_text="There is no account to make. Your world is saved on your device, and any cloud copy is in your own iCloud or Play Games, where we can&rsquo;t see it. The game sends us crash reports and, only if you say yes, counts of what gets played, never your name or anything you type. The free game shows ads, and the companies behind them collect information of their own."),
 }
 
 # ---------------------------------------------------------------- build
@@ -270,7 +301,7 @@ def guides_html(app_slug):
         for g in mine) + '\n</ul>\n')
 
 
-for app in APPS:
+for app in (a for a in APPS if a.get("kind") != "game"):
     c = CONTENT[app["slug"]]
     pal = PALETTES[app["palette"]]
     badges = (ios_badge(app["app_id"], app["slug"].replace("-", "_"), prefix="app") +
@@ -428,6 +459,102 @@ for (app_slug, guide_slug), g in GUIDES.items():
     print("wrote apps/%s/%s/index.html" % (app_slug, guide_slug))
     og_image(og, plain_text(g["h1"]), pal, kicker="Guide  ·  eritech.studio")
 
+GAME_TEMPLATE = """<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TAB_TITLE@@</title>
+<meta name="description" content="@@META_DESC@@">
+<link rel="canonical" href="@@URL@@">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="@@BRAND@@">
+<meta property="og:title" content="@@OG_TITLE@@">
+<meta property="og:description" content="@@META_DESC@@">
+<meta property="og:url" content="@@URL@@">
+<meta property="og:image" content="@@DOMAIN@@/assets/og/app-@@SLUG@@.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+@@CF@@
+@@STYLE@@
+<style>
+.pic{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:14px}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 0}
+</style>
+@@JSONLD@@
+</head>
+<body>
+<nav class="crumb"><a href="/">@@BRAND@@</a><span>/</span><a href="/apps/">Apps</a></nav>
+<main>
+<h1>@@H1@@</h1>
+<p class="lede">@@LEDE@@</p>
+<p class="note">@@NOTE@@</p>
+@@HERO@@
+<div class="shots">
+@@SHOTS@@
+</div>
+<div class="feat">
+<h2 style="margin-top:0">What you do</h2>
+<ul>
+@@FEATURES@@
+</ul>
+</div>
+@@WORLD@@
+@@LAND@@
+@@BODY@@
+<h2>Privacy</h2>
+<p>@@PRIVACY_TEXT@@ The full <a href="/privacy-policies/@@PRIVACY@@">privacy policy</a> lists exactly what is collected.</p>
+</main>
+<footer>
+<p><a href="/">@@BRAND@@</a> &middot; <a href="/apps/">All apps</a> &middot; <a href="/tools/">Free tools</a> &middot; <a href="/guides/">Guides</a> &middot; <a href="mailto:contact@eritech.studio">contact@eritech.studio</a></p>
+</footer>
+</body>
+</html>
+"""
+
+
+def game_picture(slug, picture, lazy=True):
+    name, alt = picture
+    with Image.open(os.path.join(REPO, "assets", "apps", slug, name)) as image:
+        width, height = image.size
+    return '<img class="pic" src="/assets/apps/%s/%s" width="%d" height="%d" alt="%s"%s>' % (
+        slug, name, width, height, alt, ' loading="lazy"' if lazy else "")
+
+
+for app in (a for a in APPS if a.get("kind") == "game"):
+    c = CONTENT[app["slug"]]
+    pal = PALETTES[app["palette"]]
+    page_url = DOMAIN + "/apps/" + app["slug"] + "/"
+    ld = jsonld_script({"@context": "https://schema.org", "@graph": [
+        {"@type": ["VideoGame", "MobileApplication"], "name": app["name"], "alternateName": app["full"],
+         "applicationCategory": app["category"], "operatingSystem": "iOS, Android",
+         "gamePlatform": ["iPhone", "iPad", "Android"], "genre": ["Factory builder", "Strategy", "Simulation"],
+         "description": plain_text(c["desc"]), "url": page_url,
+         "image": DOMAIN + "/assets/og/app-" + app["slug"] + ".png",
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "GBP"}, "publisher": ORG_REF},
+        breadcrumb((BRAND, DOMAIN + "/"), ("Apps", DOMAIN + "/apps/"), (app["name"], page_url))]})
+    style = STYLE
+    for k in ("BG", "SURFACE", "TEXT", "MUTED", "ACCENT", "LINE", "ON"):
+        style = style.replace("@@%s@@" % k, pal[k.lower()])
+    html = GAME_TEMPLATE
+    for k, v in [("@@STYLE@@", style), ("@@JSONLD@@", ld), ("@@CF@@", CF_SNIPPET), ("@@BRAND@@", BRAND),
+                 ("@@TAB_TITLE@@", fit_title(c["tab"])), ("@@META_DESC@@", c["desc"]), ("@@OG_TITLE@@", c["og_title"]),
+                 ("@@URL@@", page_url), ("@@DOMAIN@@", DOMAIN), ("@@SLUG@@", app["slug"]), ("@@H1@@", c["h1"]),
+                 ("@@LEDE@@", c["lede"]), ("@@NOTE@@", c["note"]),
+                 ("@@HERO@@", game_picture(app["slug"], c["hero"], lazy=False)),
+                 ("@@SHOTS@@", "\n".join(game_picture(app["slug"], s) for s in c["shots"])),
+                 ("@@FEATURES@@", "\n".join("<li>%s</li>" % f for f in c["features"])),
+                 ("@@WORLD@@", c["world"]), ("@@LAND@@", game_picture(app["slug"], c["land"])), ("@@BODY@@", c["body"]),
+                 ("@@PRIVACY_TEXT@@", c["privacy_text"]), ("@@PRIVACY@@", app["privacy"])]:
+        html = html.replace(k, v)
+    assert "@@" not in html
+    d = os.path.join(REPO, "apps", app["slug"])
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(html)
+    print("wrote apps/%s/index.html" % app["slug"])
+
 # ---------------------------------------------------------------- /apps/ index
 
 rows = "\n".join(
@@ -440,12 +567,12 @@ index = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Our Apps &mdash; Private, Offline Logbooks | Eritech Studios</title>
-<meta name="description" content="Six fully offline apps for iOS and Android — coffee, sourdough, warranties, wine, plants and travel. No account, no server of ours.">
+<meta name="description" content="Six fully offline apps for iOS and Android — coffee, sourdough, warranties, wine, plants and travel. And a factory-building game, The Machine.">
 <link rel="canonical" href="@@DOMAIN@@/apps/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eritech Studios">
 <meta property="og:title" content="Our Apps — Eritech Studios">
-<meta property="og:description" content="Six fully offline logbook apps for iOS and Android. No account, no server of ours.">
+<meta property="og:description" content="Six fully offline logbook apps for iOS and Android, and a factory-building game.">
 <meta property="og:url" content="@@DOMAIN@@/apps/">
 <meta property="og:image" content="@@DOMAIN@@/assets/brand/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -481,6 +608,7 @@ footer a,footer a:visited{color:#6F6857;text-decoration:underline;text-underline
 <nav class="crumb"><a href="/">Eritech Studios</a> / Apps</nav>
 <h1>Our Apps</h1>
 <p class="subtitle">Six private logbooks for things worth keeping a record of. All fully offline. Premium your way: a subscription, or a one-time purchase that&rsquo;s yours forever.</p>
+<p class="subtitle">And one game: The Machine, coming to iPhone, iPad and Android.</p>
 <ul>
 @@ROWS@@
 </ul>
