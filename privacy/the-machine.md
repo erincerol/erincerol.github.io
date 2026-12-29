@@ -1,6 +1,6 @@
 ---
 app: The Machine
-updated: 2026-12-28
+updated: 2026-12-29
 ---
 
 ## Who we are
@@ -37,7 +37,7 @@ Firebase Crashlytics (Google) tells us when the game fails: what the game was do
 
 ## Usage analytics
 
-Only if you say yes: Google Analytics for Firebase counts what gets played: the screens opened, stages built, storms, runs and lands won or lost, session length, what you buy, which ads were shown and what they earned us, device and app details, a random ID for this installation, and your country, worked out from your internet address. It never includes your name or anything you type. Our analytics never reads the advertising ID. We rely on your consent for this. Google keeps it for up to 14 months.
+Google Analytics for Firebase counts what gets played, so we can make the game better: the screens opened, stages built, storms, runs and lands won or lost, session length, what you buy, which ads were shown and what they earned us, device and app details, a random ID for this installation, and your country, worked out from your internet address. It never includes your name or anything you type. Our analytics never reads the advertising ID. It is on unless you turn it off: we rely on our legitimate interest in understanding how the game is played. Google keeps it for up to 14 months.
 
 ## Settings from us
 
@@ -45,7 +45,7 @@ Firebase Remote Config (Google) lets us turn ads off for everyone without an upd
 
 ## Your choices
 
-The game asks once whether it may send usage analytics, and sends none unless you say yes. You can change your answer at any time in Settings, with Share analytics. Crash reports are sent and the settings from us are asked for either way.
+Usage analytics is on when you first open the game. You can turn it off, or on again, at any time in Settings, with Share analytics; once it is off, none is sent. Crash reports are sent and the settings from us are asked for either way.
 
 ## Where it is handled
 

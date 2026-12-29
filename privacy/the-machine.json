@@ -34,7 +34,7 @@
     },
     {
       "heading": "Usage analytics",
-      "body": "Only if you say yes: Google Analytics for Firebase counts what gets played: the screens opened, stages built, storms, runs and lands won or lost, session length, what you buy, which ads were shown and what they earned us, device and app details, a random ID for this installation, and your country, worked out from your internet address. It never includes your name or anything you type. Our analytics never reads the advertising ID. We rely on your consent for this. Google keeps it for up to 14 months."
+      "body": "Google Analytics for Firebase counts what gets played, so we can make the game better: the screens opened, stages built, storms, runs and lands won or lost, session length, what you buy, which ads were shown and what they earned us, device and app details, a random ID for this installation, and your country, worked out from your internet address. It never includes your name or anything you type. Our analytics never reads the advertising ID. It is on unless you turn it off: we rely on our legitimate interest in understanding how the game is played. Google keeps it for up to 14 months."
     },
     {
       "heading": "Settings from us",
@@ -42,7 +42,7 @@
     },
     {
       "heading": "Your choices",
-      "body": "The game asks once whether it may send usage analytics, and sends none unless you say yes. You can change your answer at any time in Settings, with Share analytics. Crash reports are sent and the settings from us are asked for either way."
+      "body": "Usage analytics is on when you first open the game. You can turn it off, or on again, at any time in Settings, with Share analytics; once it is off, none is sent. Crash reports are sent and the settings from us are asked for either way."
     },
     {
       "heading": "Where it is handled",
@@ -65,5 +65,5 @@
       "body": "Questions about this policy or your data: contact@eritech.studio"
     }
   ],
-  "updated": "2026-12-28"
+  "updated": "2026-12-29"
 }
