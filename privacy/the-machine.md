@@ -1,6 +1,6 @@
 ---
 app: The Machine
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 ## Who we are
@@ -29,11 +29,11 @@ The free game shows a banner on its menus and on some cards while play is paused
 
 ## Your ad choices
 
-Before the first ad the game asks your year of birth. It is kept with your settings on your device and is never sent to us or to an ad network. Under 13 you see no ads. From 13 to 17 ads are never personalised. Where the law requires it, you are then asked for your consent, and on iPhone and iPad Apple's tracking prompt asks whether ads may use your activity in other companies' apps and websites. If you say no you still see ads, but they are not personalised. Personalised ads rest on your consent. You can change it in Settings, Ad choices, where people in US states with such a law can also say no to the sale or sharing of their data, and you can change tracking in your device's settings. Buying No ads removes the banner and the full-screen ads; no ads are asked for then unless you choose to watch a video. To tell us about an ad that shouldn't be there: Settings, Report an ad.
+The first time you open the game, before any ad, you are asked for your consent where the law requires it, and on iPhone and iPad Apple's tracking prompt asks whether ads may use your activity in other companies' apps and websites. If you say no you still see ads, but they are not personalised. Personalised ads rest on your consent. You can change it in Settings, Ad choices, where people in US states with such a law can also say no to the sale or sharing of their data, and you can change tracking in your device's settings. Buying Remove ads takes away the banner and the full-screen ads; no ads are asked for then unless you choose to watch a video.
 
 ## Crash reports
 
-Firebase Crashlytics (Google) tells us when the game fails: what the game was doing, the screen and mode you were in, your device model, system version and app version, and a random installation ID. If you share how you play, a report also carries the last few events before it. We use the reports only to find and fix faults, which is our legitimate interest. Google deletes them after 90 days.
+Firebase Crashlytics (Google) tells us when the game fails: what the game was doing, the screen and mode you were in, your device model, system version and app version, and a random installation ID. If Share analytics is on, a report also carries the last few events before it. We use the reports only to find and fix faults, which is our legitimate interest. Google deletes them after 90 days.
 
 ## Usage analytics
 
@@ -45,7 +45,7 @@ Firebase Remote Config (Google) lets us turn ads off for everyone without an upd
 
 ## Your choices
 
-The game asks once whether it may send usage analytics, and sends none unless you say yes. You can change your answer at any time in Settings, with Share how I play. Crash reports are sent and the settings from us are asked for either way.
+The game asks once whether it may send usage analytics, and sends none unless you say yes. You can change your answer at any time in Settings, with Share analytics. Crash reports are sent and the settings from us are asked for either way.
 
 ## Where it is handled
 
@@ -57,7 +57,7 @@ You can ask us for a copy of what we hold about you, or to correct it, delete it
 
 ## Who the game is for
 
-The Machine is for players of 13 and over. Anyone who gives a younger age sees no ads. We don't knowingly collect anything about younger children; if you think we have, write to us and we will delete it.
+The Machine is for players of 13 and over. We don't knowingly collect anything about younger children; if you think we have, write to us and we will delete it.
 
 ## Permissions
 
