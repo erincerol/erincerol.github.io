@@ -1,6 +1,6 @@
 ---
 app: Leaflet
-updated: 2026-11-11
+updated: 2026-12-30
 ---
 
 At Eri Tech Studios, we take your privacy seriously. Leaflet keeps your plant journal on your device. It can also keep its own backup in your iCloud Drive or Google Drive, described below; that copy is yours, not ours. This policy explains what is stored locally and the limited third-party services the app uses. The only things that ever leave your device for anyone other than you are anonymous crash diagnostics, anonymous usage analytics and, in the free version, what the advertising software collects, all described below; none of it includes anything you have typed or photographed.
@@ -53,7 +53,7 @@ In regions where consent is required (EEA, UK, Switzerland), your analytics cons
 
 From version 1.1.54, the free version shows a single banner advertisement. It appears on the plant list, the Tend list and a plant's page, and never as a full-screen ad. Versions 1.1.21 to 1.1.53 show no advertisements and contain no advertising software. Versions 1.0.20 and earlier showed a banner served by Google AdMob, which may collect device identifiers to serve ads, after asking for consent where the law requires it.
 
-Ads are served through Appodeal, an advertising mediation platform, and the ad networks it works with (including AppLovin, BidMachine, Digital Turbine, InMobi, ironSource, Liftoff, Mintegral, myTarget and Unity Ads). To choose, show and measure ads, they may collect your device's advertising identifier, your coarse location (derived from your IP address), your device type and operating system, and which ads you see and tap. None of your plants, care notes or photos is ever shared with them.
+Ads are served through Appodeal, an advertising mediation platform, and the ad networks it works with (including AppLovin, BidMachine, Digital Turbine, InMobi, ironSource, Liftoff, Mintegral and Unity Ads). Versions 1.1.54 to 1.2.67 also worked with myTarget. To choose, show and measure ads, they may collect your device's advertising identifier, your coarse location (derived from your IP address), your device type and operating system, and which ads you see and tap. None of your plants, care notes or photos is ever shared with them.
 
 Before any ad is requested, you are asked for your consent choices where the law requires it (for example in the EEA, the UK and Switzerland). On iPhone and iPad, Apple's tracking prompt then asks whether ads may use your activity across other companies' apps and websites. If you decline either, ads are still shown, but they are not personalised. You can change your consent choices at any time from Settings → Privacy options, and your tracking choice in your device's Settings. Appodeal's own policy is at https://appodeal.com/privacy-policy.
 
