@@ -1,6 +1,6 @@
 ---
 app: The Machine
-updated: 2026-12-29
+updated: 2026-12-30
 ---
 
 ## Who we are
@@ -25,7 +25,7 @@ Apple or Google takes the payment; we never see your card. The game keeps on you
 
 ## Ads
 
-The free game shows a banner on its menus and on some cards while play is paused, sometimes shows a full-screen ad between stages, and offers videos you can choose to watch for a reward. Ads come through Appodeal and the ad networks it works with: AppLovin, BidMachine, Digital Turbine, InMobi, ironSource, Liftoff, Mintegral, myTarget and Unity Ads. To choose, show and measure ads they read and store information on your device and may collect its advertising ID and IDs of their own for it, your rough location worked out from your internet address, your device type, system version and network, which ads you see and tap, when you use the game, what you buy in it, and how well their own part of the game runs, crashes included. They never get your worlds or saves. Each uses what it collects under its own policy, keeps it as long as that policy says, and may handle it in other countries, the United States among them. Appodeal's policy, https://appodeal.com/privacy-policy, is the place to start.
+The free game shows a banner on its menus and on some cards while play is paused, sometimes shows a full-screen ad between stages, and offers videos you can choose to watch for a reward. Ads come through Appodeal and the ad networks it works with: AppLovin, BidMachine, Digital Turbine, InMobi, ironSource, Liftoff, Mintegral and Unity Ads. To choose, show and measure ads they read and store information on your device and may collect its advertising ID and IDs of their own for it, your rough location worked out from your internet address, your device type, system version and network, which ads you see and tap, when you use the game, what you buy in it, and how well their own part of the game runs, crashes included. They never get your worlds or saves. Each uses what it collects under its own policy, keeps it as long as that policy says, and may handle it in other countries, the United States among them. Appodeal's policy, https://appodeal.com/privacy-policy, is the place to start.
 
 ## Your ad choices
 
